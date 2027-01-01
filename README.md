@@ -2,12 +2,14 @@
 
 Two free Mumbai browser games in one offline-friendly static arcade:
 
-- **Mumbai Local** — a 3D-style rooftop train runner from Borivali to Churchgate. Switch lanes, jump, slide, grab chai and tiffin boxes, glide with an umbrella, dodge the ticket checker and finish all 22 stations / 33.98 km.
+- **Mumbai Local 3D** — a real-time Three.js rooftop train runner on the Western Line. Pick one of 3 routes, switch travel tracks, jump coupling gaps, slide under roof gantries, use chai / vada pav / umbrella / magnet power-ups, outrun the ticket checker and reach Churchgate.
 - **Delivery Kalesh** — a top-down parcel-scooter chaos race with rival riders, traffic, chai, shields and timed deliveries.
+
+Everything is plain static HTML/CSS/JS with no build step. It runs from any web server **or directly from `index.html` via `file://`** — fonts, Three.js, art and audio are bundled locally.
 
 ## Play locally
 
-No build step or dependencies are needed. Serve the folder with any static server:
+Double-click `index.html`, or serve the folder with any static server:
 
 ```bash
 python3 -m http.server 8080
@@ -15,36 +17,77 @@ python3 -m http.server 8080
 
 Then open <http://localhost:8080>.
 
-## Controls
+## Mumbai Local 3D
 
-- **Mumbai Local:** Arrow keys / A, D to switch lanes, Up / W / Space to jump, Down / S to slide, hold a jump to glide while the umbrella is active. Esc or P pauses, M mutes. Touch buttons are shown on phones.
-- **Delivery Kalesh:** WASD or arrow keys to ride, Space to punch / interact, plus on-screen touch controls.
+### Modes
 
-## Features
+| Mode | Route | Distance |
+| --- | --- | --- |
+| Slow Local | Borivali → Churchgate, 22 stops | 34.0 km (33.98 km) |
+| Fast Local | Borivali → Churchgate, 6 halts + 16 pass-through stations | 34.0 km (33.98 km) |
+| Virar Full Line | Virar → Churchgate, all 29 stations | 60.2 km |
 
-- First-run tutorial, daily missions, unlockable runners (Student, Dabbawala, Office Worker) and a low-graphics mode for phones.
-- Dynamic weather and time of day, station zones with name boards, passing trains, overhead poles and wires.
-- Synthesized Web Audio sound plus supplied clips for the ticket checker chase and slap moments.
-- Best scores, missions and unlocks persist in `localStorage`; everything works offline as static files.
-- SEO metadata, Open Graph/Twitter cards, JSON-LD, `robots.txt`, `sitemap.xml`, web manifest and original generated icons/cover art.
+### Runners (5 unlockable characters)
+
+- **Aarav** — College Student (default)
+- **Raju** — Dabbawala (run 5 km in one run)
+- **Meera** — Corporate (score 4,000 in one run)
+- **Veer** — Gully Cricketer (finish any route to Churchgate)
+- **Rocky** — Filmy Hero (collect 150 tickets in total)
+
+### Controls
+
+- **Keyboard:** `←`/`→` or `A`/`D` change travel track · `↑`/`W`/`Space` jump (hold in the air to glide with the umbrella) · `↓`/`S` slide · `Esc`/`P` pause · `M` mute.
+- **Touch:** swipe left/right/up/down, tap to jump, or use the on-screen buttons on phones.
+
+### Power-ups
+
+- **Chai** — turbo burst (+1.5 m ticket-checker gap).
+- **Vada pav** — shield that absorbs one obstacle or coupling-gap fall.
+- **Umbrella** — hold jump to glide over gaps and obstacles.
+- **Ticket magnet** — pulls tickets from all three tracks for 8 seconds.
+
+### Game features
+
+- Ticket-checker chase: one stumble closes the gap, two catches end the run; supplied clip audio for near/caught/slap moments.
+- Daily missions, first-run tutorial (replayable), unlockable runners, per-mode best scores and stats, all persisted in `localStorage`.
+- Low-graphics mode for phones; dynamic weather, monsoon rain/lightning, and time-of-day progression per mode.
+- Prominent station and section signage, 3D coaches, passing express trains, platforms, AC units, crates and roof gantries.
+- Best-score WhatsApp share on the results screen.
+
+## Delivery Kalesh
+
+Top-down scooter parcel game with race and deathmatch modes, rival riders, traffic, chai pickups, shield effects and touch controls.
 
 ## Project layout
 
 ```
-index.html            home page, game markup, metadata and JSON-LD
-styles/               base, Delivery Kalesh and Mumbai Local styles
-js/ui.js              shared helpers and storage
-js/audio.js           synthesized audio engine and clip playback
-js/delivery.js        Delivery Kalesh game
-js/local.js           Mumbai Local game
-js/main.js            navigation and metadata enrichment
-assets/               audio clips, fonts, icons and social cover
+index.html              home page, arcade markup, metadata and JSON-LD
+site.webmanifest        PWA manifest
+robots.txt / sitemap.xml
+styles/                 base, Delivery Kalesh and Mumbai Local CSS
+js/ui.js                shared helpers and storage
+js/audio.js             synthesized audio engine + meme clip playback
+js/delivery.js          Delivery Kalesh game
+js/local-core.js        Mumbai Local shared rules, modes, runners, stations
+js/local3d-art.js       Three.js procedural art (trains, world, runners, weather)
+js/local3d.js           Mumbai Local 3D engine and UI logic
+js/local.js             legacy Canvas 2D Mumbai Local prototype (kept, not loaded)
+js/main.js              navigation, home stats and metadata enrichment
+vendor/                 Three.js r188 IIFE build + licence
+assets/                 audio clips, embedded fonts, icons and social covers
 ```
+
+## SEO & offline
+
+- Title, meta description, canonical, Open Graph/Twitter meta, JSON-LD, `robots.txt`, `sitemap.xml` and web manifest are included.
+- Absolute canonical/OG URLs and the sitemap URL are filled at runtime for HTTP deployments; replace the placeholder origin in `sitemap.xml` and the `Sitemap:` comment in `robots.txt` before submitting to search engines.
+- Fonts are embedded in `assets/fonts/fonts.css`, so no network requests are needed.
+
+## Safety note
+
+Mumbai Local is only a game. On a real train the overhead wire carries 25,000 volts and roof riding is deadly. Never climb on a real train. The warning is shown in the game menu.
 
 ## Credits
 
-Original code, canvas art and synthesized sound. Fonts are bundled locally under their open licences. Supplied audio clips belong to their respective owners.
-
-## Deploying
-
-This is a plain static site and can be hosted on GitHub Pages, Netlify, Vercel or any static host. Before submitting to search engines, replace the relative `sitemap.xml` URL and robots `Sitemap:` comment with your deployed origin.
+Original code, procedural 3D/canvas art and synthesized Web Audio sound. Fonts are bundled under their open licences. Three.js is vendored under the MIT licence (`vendor/THREE-LICENSE.txt`). Supplied meme audio clips belong to their respective owners.
