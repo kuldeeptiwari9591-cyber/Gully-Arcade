@@ -1,0 +1,7 @@
+# Gully Arcade — free browser games (Mumbai Local & Delivery Kalesh)
+User-agent: *
+Allow: /
+Disallow: /*?utm_
+
+# Add your production sitemap once the site has a permanent origin:
+# Sitemap: https://your-domain.example/sitemap.xml

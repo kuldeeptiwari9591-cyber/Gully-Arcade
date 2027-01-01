@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#ffc312">
+  <title>Gully Arcade — Free Browser Games: Mumbai Local &amp; Delivery Kalesh</title>
+  <meta name="description" content="Play two free browser games: Mumbai Local, a 3-lane rooftop train runner from Borivali to Churchgate, and Delivery Kalesh, a chaotic parcel-scooter race. No download, works offline.">
+  <meta name="keywords" content="Mumbai Local game, rooftop train runner, Delivery Kalesh, free browser games, Mumbai arcade, Western Line runner, offline HTML5 games, Gully Arcade">
+  <meta name="author" content="Gully Arcade">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="application-name" content="Gully Arcade">
+  <meta name="color-scheme" content="dark light">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Gully Arcade">
+
+  <!-- Open Graph / WhatsApp / social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Gully Arcade">
+  <meta property="og:url" content="./">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="Gully Arcade — Mumbai Local &amp; Delivery Kalesh">
+  <meta property="og:description" content="Two free browser games. Sprint across Mumbai Local roofs from Borivali to Churchgate or cause parcel-delivery chaos in Delivery Kalesh.">
+  <meta property="og:image" content="assets/og-cover.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Gully Arcade poster with a rooftop runner on a Mumbai local train and a delivery scooter">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gully Arcade — Mumbai Local &amp; Delivery Kalesh">
+  <meta name="twitter:description" content="Free browser arcade: a rooftop local-train runner and a parcel-scooter brawl set in Mumbai. Play offline on desktop or phone.">
+  <meta name="twitter:image" content="assets/og-cover.png">
+  <meta name="twitter:image:alt" content="Gully Arcade — two original Mumbai browser games">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315141b'/%3E%3Ccircle cx='32' cy='32' r='21' fill='%23ffc312'/%3E%3Cpath d='M7 29h50v11H7z' fill='%23d82c11'/%3E%3Ctext x='32' y='42' font-family='Arial Black,Arial' font-size='25' font-weight='900' text-anchor='middle' fill='%2315141b'%3EG%3C/text%3E%3C/svg%3E">
+  <link rel="canonical" href="./">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bangers-400-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/chakra-petch-700-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/fonts.css?v=20270105">
+  <link rel="stylesheet" href="styles/base.css?v=20270105">
+  <link rel="stylesheet" href="styles/delivery.css?v=20270105">
+  <link rel="stylesheet" href="styles/local.css?v=20270105">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "#website",
+        "name": "Gully Arcade",
+        "alternateName": "Gully Arcade Mumbai",
+        "url": "./",
+        "inLanguage": "en-IN",
+        "description": "A free two-game browser arcade featuring Mumbai Local and Delivery Kalesh."
+      },
+      {
+        "@type": "WebPage",
+        "@id": "#webpage",
+        "url": "./",
+        "name": "Gully Arcade — Free Browser Games: Mumbai Local & Delivery Kalesh",
+        "isPartOf": { "@id": "#website" },
+        "about": { "@id": "#arcade" },
+        "inLanguage": "en-IN",
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "assets/og-cover.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "#arcade",
+        "name": "Gully Arcade",
+        "applicationCategory": "GameApplication",
+        "applicationSubCategory": "Browser arcade games",
+        "operatingSystem": "Any modern desktop or mobile browser",
+        "browserRequirements": "Requires JavaScript and HTML5 Canvas",
+        "isAccessibleForFree": true,
+        "inLanguage": ["en-IN", "hi-IN", "mr-IN"],
+        "genre": ["Arcade", "Runner", "Racing"],
+        "gamePlatform": "Web browser",
+        "featureList": [
+          "Mumbai Local: 3-lane rooftop train runner from Borivali to Churchgate",
+          "Delivery Kalesh: parcel-scooter race and deathmatch against bots",
+          "Keyboard, mouse and touch controls",
+          "Offline play with local high-score saving",
+          "Daily missions, unlockable runners, tutorial and low-graphics phone mode",
+          "22 Western Line stations, monsoon weather and time-of-day lighting"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "description": "Play Mumbai Local and Delivery Kalesh for free in your browser. No download, no login, works offline."
+      },
+      {
+        "@type": "ItemList",
+        "name": "Games on Gully Arcade",
+        "itemListOrder": "https://schema.org/ItemListOrderAscending",
+        "numberOfItems": 2,
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "VideoGame",
+              "name": "Mumbai Local",
+              "description": "A three-lane rooftop runner across 22 Western Line stations from Borivali to Churchgate, with a chasing ticket checker, monsoon weather, chai turbo, tiffin shield, umbrella glide and unlockable runners.",
+              "genre": ["Runner", "Arcade"],
+              "gamePlatform": "Web browser",
+              "playMode": "SinglePlayer",
+              "isAccessibleForFree": true,
+              "inLanguage": ["en-IN", "hi-IN", "mr-IN"]
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "VideoGame",
+              "name": "Delivery Kalesh",
+              "description": "A chaotic parcel-scooter race and deathmatch against bots with powerups, traffic and local Mumbai flavour.",
+              "genre": ["Racing", "Arcade"],
+              "gamePlatform": "Web browser",
+              "playMode": "SinglePlayer",
+              "isAccessibleForFree": true,
+              "inLanguage": "en-IN"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-screen="home">
+<div id="app">
+
+  <!-- ============================ HOME ============================ -->
+  <section id="home" class="screen active" aria-label="Gully Arcade home">
+    <div class="home-noise" aria-hidden="true"></div>
+    <div class="home-wrap">
+      <header class="home-nav">
+        <a class="home-brand" href="#home" aria-label="Gully Arcade home">
+          <span class="brand-badge" aria-hidden="true">G</span>
+          <span class="brand-words"><b>Gully Arcade</b><small>Two games · one chaotic city</small></span>
+        </a>
+        <div class="home-nav-right">
+          <span class="home-pill"><i class="live-dot"></i> 2 games · plays offline</span>
+          <button class="home-ghost-btn" type="button" data-mute aria-label="Toggle sound"><span class="mute-ico" aria-hidden="true">🔊</span><span data-mute-label>Sound On</span></button>
+        </div>
+      </header>
+
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="hero-stamp"><i></i> Mumbai edition · browser arcade</span>
+          <h1>One city.<br>Two ways<br>to <em>cause<br>kalesh.</em></h1>
+          <p class="hero-tag">Race a parcel across town on a scooter that has seen things — or sprint across the roofs of the Western Line locals. <b>Pick a game. Press start. Chaos guaranteed.</b></p>
+          <div class="hero-actions">
+            <button class="btn-poster red" type="button" data-open="delivery"><span aria-hidden="true">🛵</span> Delivery Kalesh</button>
+            <button class="btn-poster ink" type="button" data-open="local"><span aria-hidden="true">🚆</span> Mumbai Local</button>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-card card-a">
+            <span class="card-label">Game 01 · Delivery Kalesh</span>
+            <svg viewBox="0 0 320 300" preserveAspectRatio="xMidYMid slice">
+              <rect width="320" height="300" fill="#ffc312"/>
+              <circle cx="262" cy="56" r="44" fill="#f64222"/>
+              <path d="M0 214 L150 176 L320 230 L320 300 L0 300 Z" fill="#fff9e7"/>
+              <path d="M0 214 L150 176 L320 230" fill="none" stroke="#15141b" stroke-width="6" stroke-dasharray="18 14"/>
+              <path d="M-20 270 L90 244 M210 262 L340 282" stroke="#15141b" stroke-width="7" stroke-linecap="round"/>
+              <g transform="translate(160 180) rotate(-9)">
+                <ellipse cx="0" cy="74" rx="80" ry="15" fill="rgba(21,20,27,.22)"/>
+                <rect x="-74" y="26" width="148" height="42" rx="20" fill="#f64222" stroke="#15141b" stroke-width="6"/>
+                <rect x="42" y="-8" width="14" height="50" rx="5" fill="#15141b"/>
+                <rect x="30" y="-26" width="44" height="22" rx="10" fill="#f64222" stroke="#15141b" stroke-width="6"/>
+                <circle cx="70" cy="-24" r="8" fill="#fff9e7" stroke="#15141b" stroke-width="5"/>
+                <circle cx="-50" cy="68" r="24" fill="#15141b"/><circle cx="-50" cy="68" r="10" fill="#fff9e7"/>
+                <circle cx="52" cy="68" r="24" fill="#15141b"/><circle cx="52" cy="68" r="10" fill="#fff9e7"/>
+                <rect x="-56" y="-44" width="72" height="72" rx="11" fill="#fff9e7" stroke="#15141b" stroke-width="6"/>
+                <path d="M-20 -44 V28 M-56 -8 H16" stroke="#15141b" stroke-width="5"/>
+                <rect x="-38" y="-62" width="36" height="20" rx="7" fill="#15141b"/>
+                <circle cx="32" cy="-52" r="24" fill="#ffc312" stroke="#15141b" stroke-width="6"/>
+                <path d="M16 -46 Q32 -30 48 -46" fill="#fff9e7" stroke="#15141b" stroke-width="5"/>
+                <path d="M82 -36 l22 -14 M84 -24 l26 0 M82 -12 l22 14" stroke="#15141b" stroke-width="5" stroke-linecap="round"/>
+              </g>
+              <g font-family="Bangers, cursive" font-size="38" fill="#15141b">
+                <text x="24" y="62" transform="rotate(-7 24 62)">ZOOOM!</text>
+              </g>
+            </svg>
+          </div>
+          <div class="hero-card card-b">
+            <span class="card-label">Game 02 · Mumbai Local</span>
+            <svg viewBox="0 0 300 320" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16234e"/><stop offset=".55" stop-color="#b6503e"/><stop offset="1" stop-color="#ffb24a"/></linearGradient>
+              </defs>
+              <rect width="300" height="320" fill="url(#hs)"/>
+              <circle cx="226" cy="118" r="38" fill="#ffd36b" opacity=".9"/>
+              <g fill="#1a2036">
+                <rect x="8" y="132" width="34" height="92"/><rect x="46" y="104" width="28" height="120"/><rect x="80" y="148" width="30" height="76"/>
+                <rect x="196" y="138" width="32" height="86"/><rect x="232" y="112" width="26" height="112"/><rect x="262" y="150" width="36" height="74"/>
+              </g>
+              <g fill="#ffd36b" opacity=".8">
+                <rect x="15" y="146" width="6" height="8"/><rect x="27" y="164" width="6" height="8"/><rect x="54" y="122" width="6" height="8"/><rect x="61" y="152" width="6" height="8"/><rect x="90" y="166" width="6" height="8"/><rect x="240" y="130" width="6" height="8"/><rect x="246" y="160" width="6" height="8"/><rect x="274" y="170" width="6" height="8"/>
+              </g>
+              <rect y="222" width="300" height="98" fill="#2a2030"/>
+              <path d="M78 224 L112 320 H252 L202 224 Z" fill="#d9d2c0" stroke="#0e0c14" stroke-width="5"/>
+              <path d="M116 236 L136 320 M154 236 L160 320 M192 236 L198 320" stroke="#0e0c14" stroke-width="3" opacity=".55"/>
+              <path d="M28 320 L88 196 L110 196 L78 320 Z" fill="#6a6258" opacity=".7"/>
+              <g stroke="#0e0c14" stroke-width="6" fill="none"><path d="M0 196 L300 168"/><path d="M40 0 L40 194"/><path d="M252 0 L252 170"/></g>
+              <path d="M40 28 Q150 52 252 26 M40 44 Q150 70 252 42" stroke="#0e0c14" stroke-width="2.5" fill="none"/>
+              <g transform="translate(164 214)">
+                <ellipse cx="0" cy="92" rx="48" ry="12" fill="rgba(0,0,0,.3)"/>
+                <path d="M-18 8 L-24 66 L-6 70 L2 22 L12 66 L30 62 L20 4 Z" fill="#16224c" stroke="#0b0c14" stroke-width="5"/>
+                <rect x="-22" y="-34" width="46" height="50" rx="14" fill="#1b3f94" stroke="#0b0c14" stroke-width="5"/>
+                <rect x="-29" y="-34" width="20" height="46" rx="8" fill="#f64222" stroke="#0b0c14" stroke-width="5"/>
+                <circle cx="2" cy="-54" r="17" fill="#b8744b" stroke="#0b0c14" stroke-width="5"/>
+                <path d="M-15 -62 Q2 -80 20 -62 L20 -58 L-15 -58 Z" fill="#0b0c14"/>
+                <path d="M22 -20 L52 -38 M-20 -12 L-48 6" stroke="#0b0c14" stroke-width="9" stroke-linecap="round"/>
+                <path d="M22 -20 L52 -38" stroke="#b8744b" stroke-width="4" stroke-linecap="round"/>
+              </g>
+              <g fill="#fff9e7" font-family="Bangers, cursive" font-size="26"><text x="18" y="40" transform="rotate(-4 18 40)">CHUK CHUK!</text></g>
+              <g stroke="#cfe6ff" stroke-width="2" opacity=".55" stroke-linecap="round" stroke-dasharray="2 9">
+                <path d="M30 72 L18 116 M74 60 L60 110 M118 52 L104 100 M276 64 L264 106"/>
+              </g>
+            </svg>
+          </div>
+          <div class="hero-sticker">100%<br>ORIGINAL<br>CHAOS</div>
+          <div class="hero-scribble">no boring games here
+            <svg viewBox="0 0 80 40" fill="none" stroke="#15141b" stroke-width="4" stroke-linecap="round"><path d="M6 6 Q40 38 70 14"/><path d="M58 8 L72 12 L68 26"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <section class="games" aria-label="Choose a game">
+        <div class="picker-head">
+          <h2>Pick your chaos</h2>
+          <p>Both games run right here in your browser. No downloads, no login, no chill.</p>
+        </div>
+        <div class="game-grid">
+          <button class="game-card gc-delivery" type="button" data-open="delivery" aria-label="Play Delivery Kalesh">
+            <div class="gc-art" aria-hidden="true">
+              <svg viewBox="0 0 520 220" preserveAspectRatio="xMidYMid slice">
+                <rect width="520" height="220" fill="#ffc312"/>
+                <g opacity=".5" fill="#15141b"><circle cx="30" cy="24" r="2"/><circle cx="52" cy="24" r="2"/><circle cx="74" cy="24" r="2"/><circle cx="30" cy="46" r="2"/><circle cx="52" cy="46" r="2"/><circle cx="30" cy="68" r="2"/></g>
+                <circle cx="432" cy="58" r="52" fill="#f64222"/>
+                <path d="M0 196 L260 132 L520 184 L520 220 L0 220 Z" fill="#fff9e7"/>
+                <path d="M0 196 L260 132 L520 184" fill="none" stroke="#15141b" stroke-width="6" stroke-dasharray="18 14"/>
+                <g transform="translate(256 126) rotate(-6)">
+                  <ellipse cx="0" cy="44" rx="88" ry="13" fill="rgba(21,20,27,.2)"/>
+                  <rect x="-78" y="6" width="132" height="34" rx="17" fill="#f64222" stroke="#15141b" stroke-width="5"/>
+                  <rect x="24" y="-22" width="12" height="38" rx="5" fill="#15141b"/>
+                  <rect x="12" y="-38" width="38" height="20" rx="9" fill="#f64222" stroke="#15141b" stroke-width="5"/>
+                  <circle cx="46" cy="-34" r="7" fill="#fff9e7" stroke="#15141b" stroke-width="4"/>
+                  <circle cx="-52" cy="42" r="21" fill="#15141b"/><circle cx="-52" cy="42" r="8" fill="#fff9e7"/>
+                  <circle cx="34" cy="42" r="21" fill="#15141b"/><circle cx="34" cy="42" r="8" fill="#fff9e7"/>
+                  <rect x="-58" y="-42" width="64" height="64" rx="10" fill="#fff9e7" stroke="#15141b" stroke-width="5"/>
+                  <path d="M-26 -42 V22 M-58 -10 H6" stroke="#15141b" stroke-width="4"/>
+                  <circle cx="24" cy="-52" r="21" fill="#15141b"/>
+                  <path d="M10 -58 Q24 -44 38 -58" fill="none" stroke="#ffc312" stroke-width="6" stroke-linecap="round"/>
+                  <path d="M62 -36 l18 -9 M66 -26 l18 0 M64 -16 l18 8" stroke="#15141b" stroke-width="4" stroke-linecap="round"/>
+                </g>
+                <g font-family="Bangers, cursive" font-size="52" fill="#15141b" stroke="#fff9e7" stroke-width="7" paint-order="stroke">
+                  <text x="34" y="150" transform="rotate(-8 34 150)">2 MIN LEFT!</text>
+                </g>
+                <g transform="translate(452 160) rotate(9)">
+                  <rect x="-36" y="-20" width="72" height="40" rx="8" fill="#fff9e7" stroke="#15141b" stroke-width="4"/>
+                  <text x="0" y="8" text-anchor="middle" font-family="Bangers, cursive" font-size="23" fill="#15141b">PARCEL</text>
+                </g>
+              </svg>
+            </div>
+            <div class="gc-body">
+              <div class="gc-title-row"><span class="gc-title">Delivery Kalesh</span><span class="gc-num">01</span></div>
+              <p class="gc-desc">One parcel. Mad riders. Full chaos. Grab the parcel, punch rivals, dodge traffic and deliver it before anyone else.</p>
+              <div class="gc-meta"><span class="gc-tag">Race vs bots</span><span class="gc-tag">Deathmatch</span><span class="gc-tag">Powerups</span></div>
+              <div class="gc-foot">
+                <span class="gc-best" id="home-best-dk">No wins yet · go cause kalesh</span>
+                <span class="gc-play">Play now <span aria-hidden="true">→</span></span>
+              </div>
+            </div>
+          </button>
+
+          <button class="game-card gc-local" type="button" data-open="local" aria-label="Play Mumbai Local">
+            <div class="gc-art" aria-hidden="true">
+              <svg viewBox="0 0 520 220" preserveAspectRatio="xMidYMid slice">
+                <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141f4a"/><stop offset=".5" stop-color="#9c4740"/><stop offset="1" stop-color="#ffb24a"/></linearGradient></defs>
+                <rect width="520" height="220" fill="url(#sg)"/>
+                <circle cx="408" cy="92" r="42" fill="#ffd36b" opacity=".9"/>
+                <g fill="#131a33">
+                  <rect x="8" y="92" width="38" height="82"/><rect x="50" y="64" width="30" height="110"/><rect x="86" y="106" width="34" height="68"/>
+                  <rect x="412" y="106" width="30" height="68"/><rect x="448" y="76" width="28" height="98"/><rect x="482" y="112" width="38" height="62"/>
+                </g>
+                <g fill="#ffd36b" opacity=".8"><rect x="16" y="104" width="6" height="8"/><rect x="28" y="124" width="6" height="8"/><rect x="58" y="82" width="6" height="8"/><rect x="64" y="112" width="6" height="8"/><rect x="456" y="92" width="6" height="8"/><rect x="462" y="120" width="6" height="8"/></g>
+                <path d="M140 220 L230 92 H298 L370 220 Z" fill="#d9d2c0" stroke="#0e0c14" stroke-width="5"/>
+                <path d="M196 220 L232 118 M256 220 L264 118 M322 220 L296 118" stroke="#0e0c14" stroke-width="3" opacity=".5"/>
+                <g stroke="#0e0c14" stroke-width="6" fill="none"><path d="M74 116 L446 86"/><path d="M120 0 L112 170"/><path d="M398 0 L404 158"/></g>
+                <path d="M112 26 Q260 50 404 24 M112 42 Q260 68 404 40" stroke="#0e0c14" stroke-width="2.5" fill="none"/>
+                <g transform="translate(262 114)">
+                  <ellipse cx="0" cy="98" rx="46" ry="11" fill="rgba(0,0,0,.3)"/>
+                  <path d="M-16 6 L-22 70 L-4 74 L2 22 L12 70 L30 66 L20 2 Z" fill="#16224c" stroke="#0b0c14" stroke-width="5"/>
+                  <rect x="-21" y="-34" width="44" height="48" rx="13" fill="#1b3f94" stroke="#0b0c14" stroke-width="5"/>
+                  <rect x="-28" y="-34" width="19" height="44" rx="8" fill="#f64222" stroke="#0b0c14" stroke-width="5"/>
+                  <circle cx="2" cy="-53" r="16" fill="#b8744b" stroke="#0b0c14" stroke-width="5"/>
+                  <path d="M-14 -60 Q2 -78 19 -60 L19 -56 L-14 -56 Z" fill="#0b0c14"/>
+                  <path d="M21 -20 L50 -38 M-20 -12 L-46 6" stroke="#0b0c14" stroke-width="9" stroke-linecap="round"/>
+                  <path d="M21 -20 L50 -38" stroke="#b8744b" stroke-width="4" stroke-linecap="round"/>
+                </g>
+                <g fill="#fff9e7" font-family="Bangers, cursive" font-size="44" stroke="#0b0c14" stroke-width="6" paint-order="stroke"><text x="22" y="54" transform="rotate(-4 22 54)">RUN, BHAI!</text></g>
+              </svg>
+            </div>
+            <div class="gc-body">
+              <div class="gc-title-row"><span class="gc-title">Mumbai Local</span><span class="gc-num">02</span></div>
+              <p class="gc-desc">The ticket checker is right behind you. Leap across coach gaps, duck the gantries and ride the Western Line from Borivali to Churchgate.</p>
+              <div class="gc-meta"><span class="gc-tag">3-lane runner</span><span class="gc-tag">22 stations</span><span class="gc-tag">Rain &amp; dusk</span></div>
+              <div class="gc-foot">
+                <span class="gc-best" id="home-best-ml">No runs yet · board the local</span>
+                <span class="gc-play">Play now <span aria-hidden="true">→</span></span>
+              </div>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <section class="home-guide" id="game-guide" aria-labelledby="guide-title">
+        <div class="guide-head">
+          <span class="guide-kicker">PLAY FREE IN YOUR BROWSER</span>
+          <h2 id="guide-title">Two Mumbai games. Zero downloads.</h2>
+          <p>Gully Arcade is a small offline-friendly arcade built around one chaotic city. Every run saves your best score on this device, so you can close the tab and pick the chaos back up later.</p>
+        </div>
+        <div class="guide-grid">
+          <article class="guide-card">
+            <span class="guide-num">01</span>
+            <h3>Mumbai Local — rooftop runner</h3>
+            <p>Ride the roof of a Western Line local from Borivali to Churchgate, across 22 stations and 33.98 km. Switch between three lanes, jump coach gaps and AC units, and slide under yellow gantries before the ticket checker catches up.</p>
+            <ul>
+              <li>Chai gives turbo speed; the tiffin box shields one hit.</li>
+              <li>The umbrella lets you glide by holding jump while falling.</li>
+              <li>Monsoon showers, lightning and sunset-to-night lighting change as you travel.</li>
+            </ul>
+          </article>
+          <article class="guide-card">
+            <span class="guide-num">02</span>
+            <h3>Delivery Kalesh — parcel scooter chaos</h3>
+            <p>Grab the parcel before rival riders do, punch rivals out of the way, dodge traffic and deliver it before the timer runs out. Race solo against bots or jump into a deathmatch where every parcel counts.</p>
+            <ul>
+              <li>Two modes: timed parcel race and parcel deathmatch.</li>
+              <li>Use chai, shields and street powerups to swing the match.</li>
+              <li>Works with WASD or arrow keys, and with touch controls on phones.</li>
+            </ul>
+          </article>
+          <article class="guide-card">
+            <span class="guide-num">03</span>
+            <h3>Controls, missions &amp; phone mode</h3>
+            <p>Mumbai Local uses arrow keys or A/D to switch lanes, up/W/Space to jump and down/S to slide. Swipe or use the on-screen buttons on touch screens. Esc or P pauses; M toggles sound.</p>
+            <ul>
+              <li>Daily missions reset every day and track tickets, chai and distance.</li>
+              <li>Unlock the Dabbawala and Office Worker runners with strong runs.</li>
+              <li>Low Graphics mode trims rain, particles and shadows for smoother phone play.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <div class="home-marquee" aria-hidden="true">
+        <div class="home-marquee-track" id="home-marquee-track">
+          <span>🛵 PARCEL ON BOARD</span><span>★ PUNCH FIRST, DELIVER LATER</span><span>🚆 MIND THE GAP</span><span>★ TC IS RIGHT BEHIND YOU</span><span>🫖 CUTTING CHAI = TURBO</span><span>★ WESTERN LINE, FULL SPEED</span>
+        </div>
+      </div>
+
+      <footer class="home-foot">
+        <span><b>Gully Arcade</b> · original code, art &amp; synthesized sound. No files copied from anywhere.</span>
+        <nav class="foot-links" aria-label="Footer links">
+          <a href="#game-guide">Game guide</a>
+          <a href="#local">Play Mumbai Local</a>
+          <a href="#delivery">Play Delivery Kalesh</a>
+        </nav>
+        <span>Best played with sound on · keyboard, mouse or touch</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ============================ GAME 1: DELIVERY KALESH ============================ -->
+  <section id="delivery" class="screen game-screen dk-screen" aria-label="Delivery Kalesh game">
+    <canvas id="dk-canvas" aria-label="Delivery Kalesh game canvas"></canvas>
+    <div class="dk-grain" aria-hidden="true"></div>
+
+    <div class="dk-topbar">
+      <button class="dk-icon-btn" type="button" id="dk-back" aria-label="Back to home" title="Home (Esc)">←</button>
+      <div class="dk-badge" id="dk-mode-badge">RACE · 01</div>
+      <div class="dk-stat dk-timer" title="Time left"><small>TIME</small><b id="dk-timer">01:30</b></div>
+      <div class="dk-stat" title="Your position"><small>POS</small><b id="dk-pos">1<span>/5</span></b></div>
+      <div class="dk-stat dk-speed" title="Speed"><small>SPEED</small><b id="dk-speed">0<span> km/h</span></b></div>
+      <div class="dk-objective" id="dk-objective">Grab the parcel!</div>
+      <div class="dk-top-actions">
+        <button class="dk-icon-btn" type="button" id="dk-mute" aria-label="Toggle sound" title="Mute (M)">🔊</button>
+        <button class="dk-icon-btn" type="button" id="dk-pause-btn" aria-label="Pause game" title="Pause (Esc)">⏸</button>
+      </div>
+    </div>
+
+    <div class="dk-minimap-wrap" aria-label="Route minimap">
+      <canvas id="dk-minimap" width="184" height="132"></canvas>
+      <div class="dk-mini-legend"><span><i class="dot parcel"></i>Parcel</span><span><i class="dot drop"></i>Drop</span></div>
+    </div>
+
+    <div class="dk-item-slot" id="dk-item-slot" aria-live="polite">
+      <div class="dk-item-empty" id="dk-item-empty"><span>ITEM</span><small>grab a powerup</small></div>
+      <div class="dk-item-filled" id="dk-item-filled" hidden>
+        <span class="dk-item-icon" id="dk-item-icon">🫖</span>
+        <div><b id="dk-item-name">Cutting Chai</b><small id="dk-item-hint">Press SPACE to use</small></div>
+        <div class="dk-item-ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(21,20,27,.2)" stroke-width="4"/><circle id="dk-item-ring" cx="18" cy="18" r="15" fill="none" stroke="#f64222" stroke-width="4" stroke-linecap="round" stroke-dasharray="94.2" stroke-dashoffset="0" transform="rotate(-90 18 18)"/></svg></div>
+      </div>
+    </div>
+
+    <div class="dk-effects" id="dk-effects" aria-live="polite"></div>
+    <div class="dk-toast" id="dk-toast" role="status" aria-live="assertive"></div>
+    <div class="dk-countdown" id="dk-countdown" hidden><span></span></div>
+    <div class="dk-position-pop" id="dk-position-pop" hidden></div>
+
+    <div class="dk-touch" id="dk-touch" aria-hidden="true">
+      <div class="dk-joystick" id="dk-joystick"><div class="dk-joy-ring"></div><div class="dk-joy-knob" id="dk-joy-knob"></div></div>
+      <div class="dk-touch-btns">
+        <button class="dk-touch-btn punch" type="button" id="dk-touch-punch" aria-label="Punch">👊<small>PUNCH</small></button>
+        <button class="dk-touch-btn item" type="button" id="dk-touch-item" aria-label="Use item">🎒<small>ITEM</small></button>
+      </div>
+    </div>
+
+    <div class="dk-overlay" id="dk-overlay">
+      <div class="dk-menu" id="dk-menu" role="dialog" aria-modal="true" aria-label="Delivery Kalesh menu">
+        <div class="dk-menu-art" aria-hidden="true">
+          <svg viewBox="0 0 620 190" preserveAspectRatio="xMidYMid slice">
+            <rect width="620" height="190" fill="#ffc312"/>
+            <g opacity=".45" fill="#15141b"><circle cx="26" cy="22" r="2"/><circle cx="48" cy="22" r="2"/><circle cx="70" cy="22" r="2"/><circle cx="26" cy="44" r="2"/><circle cx="48" cy="44" r="2"/><circle cx="26" cy="66" r="2"/><circle cx="574" cy="22" r="2"/><circle cx="552" cy="22" r="2"/><circle cx="574" cy="44" r="2"/></g>
+            <path d="M0 162 L310 112 L620 150 L620 190 L0 190 Z" fill="#fff9e7"/>
+            <path d="M0 162 L310 112 L620 150" fill="none" stroke="#15141b" stroke-width="6" stroke-dasharray="18 14"/>
+            <g transform="translate(470 108) rotate(5)">
+              <rect x="-70" y="-50" width="140" height="100" rx="14" fill="#fff9e7" stroke="#15141b" stroke-width="6"/>
+              <path d="M0 -50 V50 M-70 0 H70" stroke="#15141b" stroke-width="5"/>
+              <rect x="-32" y="-72" width="64" height="24" rx="8" fill="#15141b"/>
+              <circle cx="52" cy="-46" r="26" fill="#f64222" stroke="#15141b" stroke-width="5"/>
+            </g>
+            <g transform="translate(250 116) rotate(-8)">
+              <ellipse cx="0" cy="40" rx="80" ry="11" fill="rgba(21,20,27,.18)"/>
+              <rect x="-76" y="4" width="128" height="34" rx="17" fill="#f64222" stroke="#15141b" stroke-width="5"/>
+              <rect x="20" y="-22" width="12" height="38" rx="5" fill="#15141b"/>
+              <rect x="8" y="-38" width="38" height="20" rx="9" fill="#f64222" stroke="#15141b" stroke-width="5"/>
+              <circle cx="-50" cy="40" r="21" fill="#15141b"/><circle cx="-50" cy="40" r="8" fill="#fff9e7"/>
+              <circle cx="32" cy="40" r="21" fill="#15141b"/><circle cx="32" cy="40" r="8" fill="#fff9e7"/>
+              <rect x="-56" y="-42" width="64" height="64" rx="10" fill="#fff9e7" stroke="#15141b" stroke-width="5"/>
+              <path d="M-24 -42 V22 M-56 -10 H8" stroke="#15141b" stroke-width="4"/>
+              <circle cx="26" cy="-52" r="21" fill="#15141b"/>
+              <path d="M12 -58 Q26 -44 40 -58" fill="none" stroke="#ffc312" stroke-width="6" stroke-linecap="round"/>
+            </g>
+            <g font-family="Bangers, cursive" font-size="34" fill="#15141b" stroke="#fff9e7" stroke-width="5" paint-order="stroke"><text x="34" y="74" transform="rotate(-6 34 74)">PARCEL NEEDS YOU</text></g>
+          </svg>
+        </div>
+        <div class="dk-menu-body" id="dk-menu-body"><!-- rendered by main.js --></div>
+      </div>
+    </div>
+
+    <div class="dk-pause" id="dk-pause" hidden>
+      <div class="dk-pause-card">
+        <span class="dk-kicker">CHAI BREAK</span>
+        <h2 class="display">PAUSED</h2>
+        <p>Traffic can wait. Your parcel cannot.</p>
+        <div class="dk-pause-actions">
+          <button class="btn-poster red" type="button" id="dk-resume">Resume</button>
+          <button class="btn-poster" type="button" id="dk-restart">Restart</button>
+          <button class="btn-poster ink" type="button" id="dk-quit">Quit to home</button>
+        </div>
+        <div class="dk-keys-mini"><span><kbd>WASD</kbd> ride</span><span><kbd>SHIFT</kbd> drift</span><span><kbd>SPACE</kbd> punch / use item</span><span><kbd>M</kbd> mute</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ GAME 2: MUMBAI LOCAL ============================ -->
+  <section id="local" class="screen game-screen ml-screen" aria-label="Mumbai Local game">
+    <canvas id="ml-canvas" aria-label="Mumbai Local game canvas"></canvas>
+    <div class="ml-film" aria-hidden="true"></div>
+
+    <div class="ml-loading" id="ml-loading">
+      <div class="ml-loading-card">
+        <span class="ml-load-kicker">WESTERN LINE · SLOW LOCAL</span>
+        <h2 class="display">BOARDING…</h2>
+        <div class="ml-load-bar"><i id="ml-load-bar"></i></div>
+        <p id="ml-load-text">Borivali platform 4 · coach is arriving</p>
+      </div>
+    </div>
+
+    <div class="ml-hud" id="ml-hud">
+      <div class="ml-hud-top">
+        <button class="ml-icon-btn" type="button" id="ml-back" aria-label="Back to home" title="Home">←</button>
+        <div class="ml-station-box">
+          <small>NEXT STATION</small>
+          <b id="ml-next-station">Kandivali</b>
+          <span id="ml-next-local">कांदिवली · कांदिवली</span>
+        </div>
+        <div class="ml-score-box">
+          <small>SCORE</small>
+          <b id="ml-score">000000</b>
+        </div>
+        <div class="ml-hud-actions">
+          <button class="ml-icon-btn" type="button" id="ml-mute" aria-label="Toggle sound" title="Mute (M)">🔊</button>
+          <button class="ml-icon-btn" type="button" id="ml-fullscreen" aria-label="Toggle fullscreen" title="Fullscreen">⛶</button>
+          <button class="ml-icon-btn" type="button" id="ml-pause-btn" aria-label="Pause game" title="Pause (Esc)">⏸</button>
+        </div>
+      </div>
+
+      <div class="ml-progress">
+        <div class="ml-progress-head"><span id="ml-from-station">Borivali</span><span id="ml-dist-label">0.0 / 34.0 km</span><span id="ml-to-station">Churchgate</span></div>
+        <div class="ml-line" id="ml-line"><i class="ml-line-fill" id="ml-line-fill"></i><i class="ml-line-train" id="ml-line-train">🚆</i><div class="ml-line-stops" id="ml-line-stops"></div></div>
+      </div>
+
+      <div class="ml-left-hud">
+        <div class="ml-tc-meter" id="ml-tc-meter">
+          <div class="ml-tc-label"><span class="ml-tc-face" aria-hidden="true">👮</span><div><small>TICKET CHECKER</small><b id="ml-tc-text">4.0 m behind</b></div></div>
+          <div class="ml-tc-bar"><i id="ml-tc-bar-fill"></i></div>
+          <span class="ml-tc-warn" id="ml-tc-warn">HE'S GAINING!</span>
+        </div>
+        <div class="ml-powers" id="ml-powers">
+          <span class="ml-power-active" id="ml-power-shield" hidden>🍱 <b>Tiffin box shield</b></span>
+          <span class="ml-power-active" id="ml-power-umbrella" hidden>☔ <b>Umbrella glide</b></span>
+          <span class="ml-power-active" id="ml-power-chai" hidden>🫖 <b>Chai turbo</b></span>
+        </div>
+      </div>
+
+      <div class="ml-speed-lines" id="ml-speed-lines" aria-hidden="true"></div>
+    </div>
+
+    <div class="ml-toast" id="ml-toast" role="status" aria-live="polite">
+      <small id="ml-toast-kicker">NOW ARRIVING</small>
+      <b id="ml-toast-main">Kandivali</b>
+      <span id="ml-toast-local">कांदिवली · कांदिवली</span>
+    </div>
+    <div class="ml-pop" id="ml-pop" aria-live="polite"></div>
+    <div class="ml-combo" id="ml-combo" hidden><b id="ml-combo-num">x2</b><small>TICKET STREAK</small></div>
+
+    <div class="ml-tutorial" id="ml-tutorial" role="status" aria-live="polite" hidden>
+      <div class="ml-tut-top">
+        <span class="ml-tut-step" id="ml-tut-step">STEP 1 OF 3</span>
+        <button class="ml-tut-skip" type="button" id="ml-tut-skip" data-ml-tut-skip>Skip tutorial</button>
+      </div>
+      <b id="ml-tut-title">Change lane</b>
+      <p id="ml-tut-text">Press ← or → to switch lanes.</p>
+      <div class="ml-tut-dots" id="ml-tut-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+
+    <div class="ml-touch" id="ml-touch" aria-hidden="true">
+      <div class="ml-touch-pad">
+        <button class="ml-touch-btn" type="button" id="ml-t-left" aria-label="Move left">◀</button>
+        <button class="ml-touch-btn" type="button" id="ml-t-right" aria-label="Move right">▶</button>
+      </div>
+      <div class="ml-touch-pad">
+        <button class="ml-touch-btn up" type="button" id="ml-t-up" aria-label="Jump">▲<small>JUMP</small></button>
+        <button class="ml-touch-btn down" type="button" id="ml-t-down" aria-label="Slide">▼<small>SLIDE</small></button>
+      </div>
+    </div>
+
+    <div class="ml-overlay" id="ml-overlay">
+      <div class="ml-menu" id="ml-menu" role="dialog" aria-modal="true" aria-label="Mumbai Local menu">
+        <div class="ml-menu-art" aria-hidden="true">
+          <svg viewBox="0 0 640 200" preserveAspectRatio="xMidYMid slice">
+            <defs><linearGradient id="mlg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101a42"/><stop offset=".52" stop-color="#a34a3e"/><stop offset="1" stop-color="#ffb24a"/></linearGradient></defs>
+            <rect width="640" height="200" fill="url(#mlg)"/>
+            <circle cx="500" cy="92" r="42" fill="#ffd36b" opacity=".9"/>
+            <g fill="#111731"><rect x="10" y="86" width="42" height="80"/><rect x="58" y="58" width="32" height="108"/><rect x="96" y="100" width="36" height="66"/><rect x="512" y="104" width="34" height="62"/><rect x="552" y="72" width="30" height="94"/><rect x="588" y="110" width="42" height="56"/></g>
+            <g fill="#ffd36b" opacity=".8"><rect x="20" y="98" width="6" height="8"/><rect x="32" y="118" width="6" height="8"/><rect x="68" y="76" width="6" height="8"/><rect x="74" y="106" width="6" height="8"/><rect x="562" y="88" width="6" height="8"/><rect x="568" y="118" width="6" height="8"/><rect x="600" y="126" width="6" height="8"/></g>
+            <path d="M236 200 L312 84 H356 L436 200 Z" fill="#d9d2c0" stroke="#0e0c14" stroke-width="5"/>
+            <path d="M290 200 L324 104 M332 200 L334 104 M380 200 L350 104" stroke="#0e0c14" stroke-width="3" opacity=".5"/>
+            <g stroke="#0e0c14" stroke-width="6" fill="none"><path d="M110 110 L540 80"/><path d="M166 0 L158 160"/><path d="M486 0 L492 150"/></g>
+            <path d="M158 24 Q320 48 486 22 M158 40 Q320 64 486 38" stroke="#0e0c14" stroke-width="2.5" fill="none"/>
+            <g transform="translate(346 112)">
+              <ellipse cx="0" cy="96" rx="46" ry="11" fill="rgba(0,0,0,.3)"/>
+              <path d="M-16 6 L-22 68 L-4 72 L2 22 L12 68 L30 64 L20 2 Z" fill="#16224c" stroke="#0b0c14" stroke-width="5"/>
+              <rect x="-21" y="-34" width="44" height="48" rx="13" fill="#1b3f94" stroke="#0b0c14" stroke-width="5"/>
+              <rect x="-28" y="-34" width="19" height="44" rx="8" fill="#f64222" stroke="#0b0c14" stroke-width="5"/>
+              <circle cx="2" cy="-53" r="16" fill="#b8744b" stroke="#0b0c14" stroke-width="5"/>
+              <path d="M-14 -60 Q2 -78 19 -60 L19 -56 L-14 -56 Z" fill="#0b0c14"/>
+              <path d="M21 -20 L50 -38 M-20 -12 L-46 6" stroke="#0b0c14" stroke-width="9" stroke-linecap="round"/>
+              <path d="M21 -20 L50 -38" stroke="#b8744b" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <g font-family="Bangers, cursive" font-size="44" fill="#fff9e7" stroke="#0b0c14" stroke-width="6" paint-order="stroke"><text x="26" y="58" transform="rotate(-4 26 58)">CHUK CHUK… BHAGO!</text></g>
+          </svg>
+        </div>
+        <div class="ml-menu-body" id="ml-menu-body"><!-- rendered by main.js --></div>
+      </div>
+    </div>
+
+    <div class="ml-pause" id="ml-pause" hidden>
+      <div class="ml-pause-card">
+        <span class="ml-kicker">SIGNAL HELD AT BORIVALI</span>
+        <h2 class="display">PAUSED</h2>
+        <p>The local waits. The ticket checker also waits. Suspiciously patiently.</p>
+        <div class="ml-pause-actions">
+          <button class="btn-poster yellow" type="button" id="ml-resume">Resume run</button>
+          <button class="btn-poster ink" type="button" id="ml-restart">Restart</button>
+          <button class="btn-poster" type="button" id="ml-quit">Quit to home</button>
+        </div>
+        <div class="ml-keys-mini"><span><kbd>←</kbd><kbd>→</kbd> / <kbd>A</kbd><kbd>D</kbd> change lane</span><span><kbd>↑</kbd> / <kbd>W</kbd> / <kbd>Space</kbd> jump</span><span><kbd>↓</kbd> / <kbd>S</kbd> slide</span><span><kbd>M</kbd> mute</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="js/audio.js?v=20270105"></script>
+<script src="js/ui.js?v=20270105"></script>
+<script src="js/delivery.js?v=20270105"></script>
+<script src="js/local.js?v=20270105"></script>
+<script src="js/main.js?v=20270105"></script>
+</body>
+</html>

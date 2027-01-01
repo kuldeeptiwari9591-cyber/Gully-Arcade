@@ -1,0 +1,23 @@
+{
+  "name": "Gully Arcade — Mumbai Local & Delivery Kalesh",
+  "short_name": "Gully Arcade",
+  "description": "Two free Mumbai browser games: a rooftop local-train runner and a parcel-scooter chaos race. Works offline and saves your best score on this device.",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#15141b",
+  "theme_color": "#ffc312",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Play Mumbai Local", "short_name": "Mumbai Local", "url": "./#local", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Play Delivery Kalesh", "short_name": "Delivery Kalesh", "url": "./#delivery", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
