@@ -263,3 +263,116 @@ canvas { display: block; touch-action: none; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 6px 14px; }
 .foot-links a { color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 2px; }
 .foot-links a:hover { color: var(--dk-red); }
+
+/* Meme Audio Mode segmented toggle (Sanskari / Backchodi) */
+.meme-mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  margin-top: 12px;
+}
+.meme-mode-bar-home {
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+.meme-mode-caption {
+  font-family: "Chakra Petch", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  opacity: .72;
+}
+.meme-mode-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(11, 14, 28, .78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(255, 255, 255, .18);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .28);
+}
+.meme-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(238, 241, 240, .82);
+  font-family: "Chakra Petch", "Mukta", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  line-height: 1.1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .16s ease, color .16s ease, box-shadow .16s ease, transform .12s ease;
+}
+.meme-mode-btn:hover:not(.active) {
+  background: rgba(255, 255, 255, .09);
+  color: #fff;
+}
+.meme-mode-btn:focus-visible {
+  outline: 2px solid #FACC15;
+  outline-offset: 2px;
+}
+.meme-mode-btn:active {
+  transform: scale(.97);
+}
+.meme-mode-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+.meme-mode-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px 1px;
+  border-radius: 999px;
+  font-family: "Chakra Petch", monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  line-height: 1.1;
+  background: rgba(255, 255, 255, .12);
+  color: rgba(238, 241, 240, .86);
+}
+.meme-mode-btn[data-meme-mode="sanskari"].active {
+  background: #FACC15;
+  color: #0B0D14;
+  box-shadow: 0 2px 12px rgba(250, 204, 21, .45);
+}
+.meme-mode-btn[data-meme-mode="sanskari"].active .meme-mode-tag {
+  background: rgba(11, 13, 20, .16);
+  color: #0B0D14;
+}
+.meme-mode-btn[data-meme-mode="backchodi"].active {
+  background: #EF4444;
+  color: #FFFFFF;
+  box-shadow: 0 2px 12px rgba(239, 68, 68, .48);
+}
+.meme-mode-btn[data-meme-mode="backchodi"].active .meme-mode-tag {
+  background: rgba(0, 0, 0, .24);
+  color: #FFFFFF;
+}
+.ml-meme-bar {
+  justify-content: center;
+  margin-top: 11px;
+}
+.ml-meme-bar .meme-mode-caption {
+  color: rgba(238, 241, 240, .72);
+  opacity: 1;
+}
+@media (max-width: 560px) {
+  .meme-mode-bar-home { justify-content: center; }
+  .meme-mode-btn { padding: 6px 10px; font-size: 11.5px; gap: 5px; }
+}
+

@@ -76,6 +76,7 @@
     document.body.dataset.screen = name;
     if (name === "home") {
       if (window.ArcadeAudio) window.ArcadeAudio.stopAll();
+      if (window.MemeAudioManager) window.MemeAudioManager.stop();
       refreshHome();
       screens.home.scrollTop = 0;
     } else if (name === "delivery") {

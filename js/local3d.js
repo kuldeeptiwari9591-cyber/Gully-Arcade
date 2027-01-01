@@ -66,7 +66,7 @@
     tutorial: { active: false, step: 0, doneMask: 0, pending: false },
     cam: { bob: 0, roll: 0, x: 0, y: 4.35, z: -9.25, fov: 62 },
     hud: {}, stopDots: [], checker: { x: -1.2, z: -4, reach: 0, phase: 1.7 },
-    menuT: 0, resultsT: 0
+    menuT: 0, resultsT: 0, menuIdleT: 0, idleMemePlayed: false
   };
 
   let THREE = null, renderer = null, scene = null, camera = null, art = null;
@@ -76,13 +76,9 @@
   /* ---------------- Audio ---------------- */
   function audio() { return window.ArcadeAudio || null; }
   function sfx(name, opts) { if (window.ArcadeAudio) window.ArcadeAudio.sfx(name, opts); }
-  function playClip(name, opts) { const au = audio(); return au && au.playClip ? au.playClip(name, opts) : false; }
-  function stopClip(name) { const au = audio(); if (au && au.stopClip) au.stopClip(name); }
-  function playSlap() {
-    if (S.meme.slapCd > 0) return;
-    S.meme.slapCd = 4.2;
-    playClip("slap", { volume: 0.52 });
-  }
+  function meme() { return window.MemeAudioManager || null; }
+  function memePlay(action, opts) { const m = meme(); return m && m.play ? m.play(action, opts) : false; }
+  function memeStop() { const m = meme(); if (m && m.stop) m.stop(); }
   function sfxCheck() {
     const names = { coin: 1, hover: 1, jump: 1, land: 1, slide: 1, crash: 1, caught: 1, shield: 1, umbrella: 1, go: 1, count: 1, click: 1, back: 1, power: 1, boost: 1, station: 1, announce: 1, whistle: 1, step: 1, win: 1, lose: 1, thunder: 1, hornLocal: 1, hornLong: 1 };
     return names;
@@ -480,7 +476,8 @@
     S.tutorial = { active: false, step: 0, doneMask: 0, pending: storeGet(TUT_KEY, "") !== "done" };
     hideTutorialUi();
     resetHudCache();
-    stopClip("pakad");
+    memeStop();
+    if (meme() && meme().resetCooldowns) meme().resetCooldowns();
     // friendly opening: tickets down the centre lane, chai on lane 2, magnet soon after
     spawnCoinLine(29.6, 1, 5, 2.35);
     addEnt({ type: "chai", x: LANES[2], z: 39, spin: 0 });
@@ -503,7 +500,7 @@
     S.w = { rain: 0, wet: 0, cloud: 0.24, wind: 0.2, boltT: 0, boltSeed: 1, nextBolt: 2.6, thunderT: 0, flash: 0, rainPop: false };
     S.cine = { intro: 0, caught: 0, finish: 0 };
     S.meme = { nearCd: 0, slapCd: 0, nearActive: false, caughtPlayed: false };
-    if (audio()) { if (audio().stopClip) audio().stopClip(); }
+    memeStop();
     // A little showcase of pickups floating between the platform and the runner
     spawnCoinLine(4.4, 0, 3, 2.35);
     addEnt({ type: "chai", x: LANES[2], z: 8.4, spin: 0 });
@@ -561,6 +558,7 @@
     const pts = 50 * mult;
     S.bonusScore += pts;
     S.coins++;
+    if (S.coins > 0 && S.coins % 50 === 0) memePlay("coin_milestone");
     S.gap = Math.min(MAX_GAP, S.gap + 0.014);
     if (S.coinSfxT <= 0) { sfx("coin", { pitch: Math.min(1.7, 0.9 + S.combo * 0.08) }); S.coinSfxT = 0.045; }
     if (art) art.burst(e.x, 0.95, e.z, ["#ffd76b", "#fff6cf", "#f4c321"], 5, 2.6, 3.5);
@@ -572,6 +570,7 @@
       S.turboT = CHAI_TIME; S.gap = Math.min(MAX_GAP, S.gap + 1.5); S.bonusScore += 150;
       S.chaiDrinks++;
       sfx("boost"); sfx("power");
+      memePlay("speed_boost");
       pop("CHAI TURBO! 🫖", "good"); addFloat("TURBO!", "#ffd36b", 0, 0.4, 1.15);
       spawnBurst(S.x, 1.0, S.playerZ, ["#ffd76b", "#f4c321", "#ffffff"], 16, 4.2);
       S.flash = 0.22; S.flashColor = "255,211,107"; A.vibrate(25);
@@ -583,6 +582,7 @@
     } else if (e.type === "magnet") {
       S.magnetT = MAGNET_TIME; S.magnetUses++; S.gap = Math.min(MAX_GAP, S.gap + 0.25); S.bonusScore += 140;
       sfx("power"); sfx("coin", { pitch: 1.5 });
+      memePlay("coin_magnet");
       pop("TICKET MAGNET! 🧲", "good"); addFloat("ALL TICKETS PULL IN!", "#ff9ab0", 0, 0.4, 1);
       spawnBurst(S.x, 1.0, S.playerZ, ["#ff6b8b", "#ffd0dc", "#ffffff"], 16, 4.2);
       S.flash = 0.18; S.flashColor = "255,107,139"; A.vibrate(25);
@@ -609,12 +609,13 @@
     S.gap -= 0.92; S.invulnT = 1.05; S.stumbleT = 0.55;
     S.shake = 11; S.flash = 0.36; S.flashColor = "255,75,62"; S.hitFlash = 0.55;
     S.combo = 0; S.comboT = 0; setCombo(0);
-    sfx(heavySound || "crash"); playSlap(); A.vibrate(75);
+    sfx(heavySound || "crash"); A.vibrate(75);
     pop(popText, "bad");
     spawnBurst(S.x, 1.0, S.playerZ, ["#ff6a5e", "#ffd36b", "#ffffff"], 16, 4.6);
     addFloat("-0.9m", "#ff6a5e", 0, 0.5, 1);
     updateHud(false);
-    if (S.gap <= CATCH_GAP) caught();
+    if (S.gap <= CATCH_GAP) caught("obstacle");
+    else memePlay("near_miss");
   }
   function collideEntity(e, prevZ) {
     if (e.hit || e.dead || S.phase !== "run") return;
@@ -627,6 +628,7 @@
       if (S.sliding) {
         if (S.combo < 1) addCombo(1);
         S.bonusScore += 20;
+        memePlay("slide");
         if (S.coinSfxT <= 0) { sfx("hover", { pitch: 1.25 }); S.coinSfxT = 0.06; }
       } else {
         tookHit("GANTRY! SLIDE NEXT TIME!");
@@ -640,6 +642,7 @@
             addCombo(1);
             const mult = Math.min(5, 1 + Math.floor((S.combo - 1) / 2));
             S.bonusScore += 35 * mult;
+            memePlay("near_miss");
             addFloat("CLOSE CALL! +" + (35 * mult), "#86f2c4", 0, 0.2, 0.95);
             if (S.coinSfxT <= 0) { sfx("hover"); S.coinSfxT = 0.06; }
           }
@@ -660,12 +663,13 @@
     S.gap -= 0.95; S.invulnT = 1.1; S.stumbleT = 0.65;
     S.shake = 12; S.flash = 0.38; S.flashColor = "255,75,62"; S.hitFlash = 0.55;
     S.combo = 0; S.comboT = 0; setCombo(0);
-    sfx("crash"); playSlap(); A.vibrate(80);
+    sfx("crash"); A.vibrate(80);
     pop("COACH GAP! ALMOST FELL!", "bad");
     spawnBurst(S.x, 0.2, S.playerZ, ["#ff6a5e", "#ffd36b", "#d6e0f4"], 16, 4.0);
     addFloat("-0.9m", "#ff6a5e", 0, 0.5, 1);
     updateHud(false);
-    if (S.gap <= CATCH_GAP) caught();
+    if (S.gap <= CATCH_GAP) caught("obstacle");
+    else memePlay("near_miss");
   }
   function arriveStation(i) {
     const stops = S.built.stops;
@@ -675,6 +679,7 @@
     const restore = st.major ? 0.35 : 0.15;
     S.gap = Math.min(MAX_GAP, S.gap + restore);
     sfx("announce");
+    if (st.id === "DDR" || st.en === "Dadar") memePlay("station_dadar");
     if (!isLast) {
       const bonus = st.major ? 440 : 220;
       S.bonusScore += bonus;
@@ -698,19 +703,19 @@
     while (S.nextPass < arr.length && S.playerZ >= arr[S.nextPass].z && guard++ < 8) {
       const st = arr[S.nextPass++];
       if (S.phase !== "run") return;
+      if (st.id === "DDR" || st.en === "Dadar") memePlay("station_dadar");
       showToast("PASSING THROUGH", st.en, st.mr + " · " + st.hi, 1.15);
       sfx("announce", { vol: 0.35 });
     }
   }
-  function caught() {
+  function caught(cause) {
     if (S.phase !== "run") return;
     S.phase = "caught"; S.caughtT = 0.95; S.gap = 0;
     S.combo = 0; setCombo(0); S.shake = 12;
     S.cine.caught = 0;
     pop("PAKDI GAYE! 👮", "bad");
     sfx("caught"); A.vibrate(100);
-    stopClip("pakad");
-    S.meme.caughtPlayed = playClip("caught", { volume: 0.95 });
+    S.meme.caughtPlayed = memePlay(cause === "obstacle" ? "gameover_obstacle" : "gameover_caught");
     if (S.rainLoud && window.ArcadeAudio) { window.ArcadeAudio.setRain(false); S.rainLoud = false; }
     if (window.ArcadeAudio) { window.ArcadeAudio.setEngine(false); window.ArcadeAudio.stopMusic(); }
     updateHud(true);
@@ -718,7 +723,6 @@
   function startFinish() {
     if (S.phase !== "run") return;
     S.phase = "finish"; S.finishT = 0.95; S.win = true; S.cine.finish = 0;
-    stopClip("pakad");
     sfx("win"); A.vibrate(40);
     if (art) art.confetti(S.x, S.playerZ + 4, S.lowGfx ? 30 : 80);
     if (S.rainLoud && window.ArcadeAudio) { window.ArcadeAudio.setRain(false); S.rainLoud = false; }
@@ -772,7 +776,8 @@
     }
     saveDaily(daily);
     S.result = r;
-    if (!win && !(S.meme && S.meme.caughtPlayed)) sfx("lose");
+    const highPlayed = r.newBest ? memePlay("new_high_score") : false;
+    if (!win && !(S.meme && S.meme.caughtPlayed) && !highPlayed) sfx("lose");
     renderResults();
     setMenuMode(true);
     showOverlay();
@@ -998,15 +1003,13 @@
     S.gap = Math.max(0, S.gap - decay * dt);
 
     // proximity voice line
-    if (S.gap < 1.55 && S.meme.nearCd <= 0 && S.elapsed > 2) {
-      S.meme.nearCd = 12.5;
-      if (playClip("pakad", { volume: 0.55 + clamp((1.55 - S.gap) * 0.25, 0, 0.25) })) S.meme.nearActive = true;
+    if (S.gap < 1.55 && S.elapsed > 2) {
+      memePlay("tc_chase");
     }
-    if (S.meme.nearActive && S.gap > 2.8) { stopClip("pakad"); S.meme.nearActive = false; }
 
     // scoring
     S.score = S.distPts + S.bonusScore;
-    if (S.gap <= CATCH_GAP) { caught(); return; }
+    if (S.gap <= CATCH_GAP) { caught("tc"); return; }
 
     // sky, weather, audio beds
     S.tod = lerp(mode.skyStart, mode.skyEnd, p);
@@ -1039,6 +1042,13 @@
     if (S.phase === "menu") {
       S.tod = (S.built ? S.built.mode.skyStart : 1.2) + 0.12;
       updateWeather(dt, 0, false);
+      if (S.open && !S.idleMemePlayed) {
+        S.menuIdleT = (S.menuIdleT || 0) + dt;
+        if (S.menuIdleT >= 10) {
+          S.idleMemePlayed = true;
+          memePlay("idle_homepage");
+        }
+      }
     } else {
       updateWeather(dt, progress(), false);
       S.shake *= Math.exp(-6 * dt);
@@ -1188,6 +1198,9 @@
       '<div class="ml-runner-pick"><span class="ml-pick-label">Runner</span>' + skinSwatches() + "</div>" +
       runnerBioHtml() +
       errHtml +
+      (meme() && meme().renderToggleHtml
+        ? '<div class="meme-mode-bar ml-meme-bar"><span class="meme-mode-caption">MEME AUDIO</span>' + meme().renderToggleHtml() + "</div>"
+        : "") +
       '<div class="ml-cta-row">' +
         '<button class="btn-poster yellow" type="button" data-ml-start>🚆 BOARD THE ' + mode.shortName.toUpperCase() + " · RUN!</button>" +
         '<button class="btn-poster ink" type="button" data-ml-home>Home</button>' +
@@ -1620,6 +1633,7 @@
     S.vy = JUMP_V; S.onGround = false; S.coyote = 0; S.jumpT = 0; S.jumpHeld = true; S.jumpBuf = 0;
     tutorialEvent("jump");
     sfx("jump");
+    memePlay("ramp_jump");
     spawnDust(0.35);
   }
   function doJump() {
@@ -1763,6 +1777,7 @@
       if (el.pause) el.pause.hidden = true;
       S.pausedFrom = null;
       S.phase = "menu";
+      memeStop();
       if (audio()) audio().stopAll();
       quitToHome();
     });
@@ -1797,11 +1812,11 @@
     clearKeyState();
     sfx("click");
     if (audio()) {
-      if (audio().stopClip) audio().stopClip();
       audio().stopMusic();
       audio().startMusic("local");
       audio().setEngine(true, 0.05, false);
     }
+    memePlay("game_start");
     const built = S.built, mode = built.mode;
     showToast(mode.from.toUpperCase() + " · PLATFORM", "CHUK CHUK…",
       mode.from + " → " + mode.to + " · " + built.totalKm.toFixed(1) + " km", 1.85);
@@ -1813,10 +1828,7 @@
     S.pausedFrom = S.phase; S.phase = "paused"; S.pauseReason = reason || "user";
     if (el.pause) el.pause.hidden = false;
     clearKeyState();
-    if (S.meme) {
-      if (S.meme.nearActive) { stopClip("pakad"); S.meme.nearActive = false; }
-      S.meme.nearCd = Math.min(S.meme.nearCd || 0, 0.25);
-    }
+    memeStop();
     if (audio()) {
       audio().setEngine(false);
       if (S.rainLoud) { audio().setRain(false); S.rainLoud = false; }
@@ -1852,6 +1864,8 @@
     S.modeId = savedMode.id;
     S.built = C.buildMode(S.modeId);
     S.initError = "";
+    S.menuIdleT = 0;
+    S.idleMemePlayed = false;
     if (A.muteIcons) A.muteIcons();
     resize();
     if (!initialized) initThree();
@@ -1894,6 +1908,7 @@
     clearFloats();
     clearKeyState();
     clearEntities();
+    memeStop();
     if (audio()) audio().stopAll();
     S.phase = "menu"; S.result = null; S.pausedFrom = null;
     S.turboT = 0; S.shield = false; S.rainLoud = false; S.umbrellaT = 0; S.magnetT = 0; S.gliding = false;

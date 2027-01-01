@@ -12,6 +12,8 @@
   let enabled = true;
   let muted = false;
 
+  const BASE_MUSIC_GAIN = 0.32;
+  let musicDuck = 1;
   const music = { name: null, timer: null, step: 0, next: 0 };
   const engine = { on: false, osc: null, sub: null, gain: null, filter: null, noise: null, noiseGain: null };
   let rain = { on: false, src: null, gain: null };
@@ -72,7 +74,7 @@
     sfxBus.gain.value = 0.8;
     sfxBus.connect(master);
     musicBus = ctx.createGain();
-    musicBus.gain.value = 0.32;
+    musicBus.gain.value = BASE_MUSIC_GAIN * musicDuck;
     musicBus.connect(master);
 
     // 2 seconds of white noise, reused by every noisy effect.
@@ -562,11 +564,21 @@
 
   Audio.preloadClips = preloadClips;
 
+  Audio.setMusicDuck = function (factor, fadeSec) {
+    const f = factor == null ? 1 : Number(factor);
+    musicDuck = isFinite(f) ? Math.max(0.05, Math.min(1, f)) : 1;
+    if (!ctx || !musicBus) return;
+    const t = ctx.currentTime;
+    const glide = fadeSec == null ? 0.12 : Math.max(0.015, Number(fadeSec) || 0.12);
+    try {
+      if (musicBus.gain.cancelScheduledValues) musicBus.gain.cancelScheduledValues(t);
+    } catch (e) { /* ignore */ }
+    musicBus.gain.setTargetAtTime(BASE_MUSIC_GAIN * musicDuck, t, glide);
+  };
+
   /* ---------------- Public controls ---------------- */
   Audio.unlock = function () {
-    const ok = !!ensure();
-    preloadClips();
-    return ok;
+    return !!ensure();
   };
 
   Audio.isMuted = function () { return muted; };
